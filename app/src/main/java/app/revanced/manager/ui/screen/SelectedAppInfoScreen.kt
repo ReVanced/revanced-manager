@@ -83,6 +83,7 @@ fun SelectedAppInfoScreen(
     val bundles by vm.bundleInfoFlow.collectAsStateWithLifecycle(emptyList())
 
     val allowIncompatiblePatches by vm.prefs.disablePatchVersionCompatCheck.getAsState()
+    val changingPatchSelectionEnabled by vm.prefs.disableSelectionWarning.getAsState()
     val effectiveAllowIncompatible = allowIncompatiblePatches || vm.selectedApp.version == null
 
     val patches by remember(bundles, effectiveAllowIncompatible) {
@@ -277,7 +278,11 @@ fun SelectedAppInfoScreen(
             }
 
             PageItem(
-                R.string.patch_selector_item,
+                if (changingPatchSelectionEnabled) {
+                    R.string.patch_selector_item
+                } else {
+                    R.string.view_patches
+                },
                 stringResource(
                     R.string.patch_selector_item_description,
                     selectedPatchCount
